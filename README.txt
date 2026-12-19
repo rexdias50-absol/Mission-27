@@ -1,0 +1,1 @@
+Upload all six files in this ZIP to the root of your GitHub repository. The five app files are index.html, manifest.webmanifest, sw.js, icon-192.png, and icon-512.png. README.txt is optional.

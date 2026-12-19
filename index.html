@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="CA Foundation Mission 27 study task tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CA Foundation — Mission 27</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#293950;--text:#eef4ff;--muted:#9aabc2;--green:#39c58a;--blue:#75aaff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#090f1a 65%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:650px;margin:auto;padding:18px 0 40px}.hero,.day,.stats{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px}
+.kicker{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:800}.hero h1{font-size:27px;line-height:1.15;margin:8px 0}.muted{color:var(--muted)}.date{font-size:13px;color:var(--muted)}
+.big{font-size:34px;font-weight:850;letter-spacing:-1px}.progress{height:11px;background:#26364b;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#25a976,#61d6a5);transition:width .2s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel2);padding:12px;border-radius:13px}.stat strong{display:block;font-size:21px}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.day h2{font-size:17px;margin:0}.pill{font-size:12px;border-radius:20px;padding:5px 9px;background:#26364b;color:#c8d6e8}.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);line-height:1.35}.task input{appearance:none;width:22px;height:22px;flex:0 0 22px;border:2px solid #60748f;border-radius:7px;margin:1px 0 0;background:transparent}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:"✓";display:block;color:#07160f;font-weight:900;text-align:center;line-height:18px}.task.done .words{text-decoration:line-through;color:#8292a8}.subject{display:block;font-size:10px;letter-spacing:.09em;color:var(--blue);font-weight:800;margin-bottom:3px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.note{font-size:13px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="kicker">YOUR JANUARY 2027 PLAN</div>
+ <h1>CA Foundation<br>Mission 27</h1>
+ <div class="date">19–26 December 2026 · Syllabus + practice sprint</div>
+ <p class="muted">Four subjects. One mission. Keep showing up.</p>
+ <div class="big" id="percent">0%</div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="muted" id="count">0 of 48 tasks completed</div>
+</section>
+<section class="stats">
+ <div class="stat"><span class="muted">Completed</span><strong id="done">0</strong></div>
+ <div class="stat"><span class="muted">Remaining</span><strong id="left">48</strong></div>
+</section>
+<div id="days"></div>
+<section class="day">
+ <h2>Rules for this sprint</h2>
+ <p class="note">Tick a task only after doing the questions independently. If something takes longer, move it forward rather than abandoning it. Protect sleep. On 26 December, list unfinished topics honestly.</p>
+ <div class="actions"><button id="reset">Reset all progress</button><button id="export">Export progress</button></div>
+</section>
+<div class="footer">Progress saves automatically on this device in this browser.</div>
+</main>
+<script>
+const plan=[
+["19 DEC",[
+["ACCOUNTS","NPO — understand concepts and solve illustrations"],["ACCOUNTS","Final Accounts — revise formats and solve questions"],["LAW","Contract Act — revise completed portions"],["LAW","IRF — revise and solve questions"],["QUANTITATIVE APTITUDE","Maths — Chapters 1–2 practice"],["ECONOMICS","Macro — begin conceptual revision"]]],
+["20 DEC",[
+["ACCOUNTS","Bills of Exchange — understand and practise"],["ACCOUNTS","Depreciation — solve ICAI questions"],["LAW","Contract Act — finish pending classes and concepts"],["LAW","Contract Act — case-study practice"],["QUANTITATIVE APTITUDE","Maths — Chapters 3–4 practice"],["ECONOMICS","Macro — concepts and graphs"],["ECONOMICS","Micro — MCQ practice"]]],
+["21 DEC",[
+["ACCOUNTS","BRS — understand and practise"],["ACCOUNTS","Inventories — revise and solve questions"],["LAW","SOGA — understand concepts from basics"],["LAW","SOGA — solve case studies"],["QUANTITATIVE APTITUDE","Maths — Chapters 5–6 practice"],["ECONOMICS","Macro — chapter-wise MCQs"]]],
+["22 DEC",[
+["ACCOUNTS","Company Accounts — concepts and illustrations"],["ACCOUNTS","Partnership — practical question practice"],["LAW","NI Act — understand important provisions"],["LAW","NI Act — case-study practice"],["QUANTITATIVE APTITUDE","Maths — Chapters 7–8 practice"],["ECONOMICS","Micro — mixed MCQ practice"]]],
+["23 DEC",[
+["ACCOUNTS","Theoretical Framework — understand and revise"],["ACCOUNTS","Accounting Process — concepts and questions"],["LAW","LLP Act — revise and solve module questions"],["LAW","Partnership Act — check syllabus coverage"],["QUANTITATIVE APTITUDE","Statistics — formulas and first practice round"],["ECONOMICS","Macro — finish pending concepts"]]],
+["24 DEC",[
+["ACCOUNTS","Single Entry — understand and practise"],["ACCOUNTS","NPO + BOE — independent question practice"],["LAW","Companies Act — revise provisions and case studies"],["LAW","IRF + Contract — mixed practice"],["QUANTITATIVE APTITUDE","Statistics — chapter-wise practice"],["ECONOMICS","Micro + Macro — mixed MCQs"]]],
+["25 DEC",[
+["ACCOUNTS","Final Accounts + Partnership — timed questions"],["ACCOUNTS","BRS + Depreciation + Inventories — mixed practice"],["LAW","SOGA + NI + LLP — mixed case studies"],["LAW","Companies Act + Partnership Act — revision"],["QUANTITATIVE APTITUDE","Maths + Statistics — timed practice"],["ECONOMICS","Full syllabus revision and MCQs"]]],
+["26 DEC",[
+["ACCOUNTS","Accounts — timed mock or full-length paper"],["ACCOUNTS","Accounts — analyse and correct mistakes"],["LAW","Law — timed mock or full-length paper"],["LAW","Law — analyse mistakes and revise weak provisions"],["QUANTITATIVE APTITUDE","QA — mixed diagnostic test"],["ECONOMICS","Economics — mixed diagnostic test"],["ALL SUBJECTS","List unfinished topics for 27–31 December"]]]
+];
+const key="mission27-progress-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+const root=document.getElementById("days");
+plan.forEach((day,di)=>{
+ const section=document.createElement("section");section.className="day";
+ const head=document.createElement("div");head.className="dayhead";
+ const h=document.createElement("h2");h.textContent=`DAY ${di+1} · ${day[0]}`;
+ const pill=document.createElement("span");pill.className="pill";pill.id=`pill-${di}`;
+ head.append(h,pill);section.append(head);
+ day[1].forEach((task,ti)=>{
+  const id=`${di}-${ti}`,label=document.createElement("label");label.className="task";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!saved[id];
+  const words=document.createElement("span");words.className="words";
+  const subject=document.createElement("span");subject.className="subject";subject.textContent=task[0];
+  const desc=document.createElement("span");desc.textContent=task[1];words.append(subject,desc);
+  if(cb.checked)label.classList.add("done");
+  cb.addEventListener("change",()=>{saved[id]=cb.checked;localStorage.setItem(key,JSON.stringify(saved));label.classList.toggle("done",cb.checked);update()});
+  label.append(cb,words);section.append(label);
+ });
+ root.append(section);
+});
+const total=plan.reduce((n,d)=>n+d[1].length,0);
+function update(){
+ let n=0;plan.forEach((d,di)=>{let c=0;d[1].forEach((t,ti)=>{if(saved[`${di}-${ti}`]){n++;c++}});document.getElementById(`pill-${di}`).textContent=`${c}/${d[1].length}`});
+ const pct=Math.round(n/total*100);document.getElementById("percent").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";document.getElementById("count").textContent=`${n} of ${total} tasks completed`;document.getElementById("done").textContent=n;document.getElementById("left").textContent=total-n;
+}
+document.getElementById("reset").onclick=()=>{if(confirm("Reset all checked tasks?")){saved={};localStorage.removeItem(key);document.querySelectorAll('input[type="checkbox"]').forEach(x=>{x.checked=false;x.closest(".task").classList.remove("done")});update()}};
+document.getElementById("export").onclick=()=>{const blob=new Blob([JSON.stringify({saved,updated:new Date().toISOString()},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mission-27-progress.json";a.click();URL.revokeObjectURL(a.href)};
+update();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
